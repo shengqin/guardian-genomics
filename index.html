@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guardian Genomics — Genetics-guided cell-free RNA blood tests</title>
-<meta name="description" content="Guardian Genomics develops genetics-guided cell-free RNA blood tests. Our first product, CardioGuardian, is a patent-pending blood test that measures cell-free RNA from genetically regulated risk genes to detect cardiovascular disease that clinical risk scores miss.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1416'/%3E%3Cpath d='M4 17h6l2-5 3 11 3-15 2 9h8' fill='none' stroke='%23e0473c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Guardian Genomics develops genetics-guided cell-free RNA blood tests. Our first product, CardioGuardian, measures the activity of genetically regulated risk genes in plasma to help find cardiovascular disease that clinical risk scores miss.">
+<link rel="canonical" href="https://guardian-genomics.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guardian-genomics.com/">
+<meta property="og:title" content="Guardian Genomics">
+<meta property="og:description" content="Guardian Genomics develops genetics-guided cell-free RNA blood tests. Our first product, CardioGuardian, measures the activity of genetically regulated risk genes in plasma to help find cardiovascular disease that clinical risk scores miss.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231c1416%22/%3E%3Cpath d=%22M16 4 26 8v8c0 6-4.5 10.5-10 12.5C10.5 26.5 6 22 6 16V8z%22 fill=%22%23e0473c%22/%3E%3Cpath d=%22M14.60 9.50L14.98 9.79L15.35 10.08L15.71 10.38L16.05 10.67L16.37 10.96L16.65 11.25L16.90 11.54L17.11 11.83L17.28 12.12L17.40 12.42L17.48 12.71L17.50 13.00L17.48 13.29L17.40 13.58L17.28 13.88L17.11 14.17L16.90 14.46L16.65 14.75L16.37 15.04L16.05 15.33L15.71 15.62L15.35 15.92L14.98 16.21L14.60 16.50L14.22 16.79L13.85 17.08L13.49 17.38L13.15 17.67L12.83 17.96L12.55 18.25L12.30 18.54L12.09 18.83L11.92 19.12L11.80 19.42L11.72 19.71L11.70 20.00L11.72 20.29L11.80 20.58L11.92 20.88L12.09 21.17L12.30 21.46L12.55 21.75L12.83 22.04L13.15 22.33L13.49 22.62L13.85 22.92L14.22 23.21L14.60 23.50%22 fill=%22none%22 stroke=%22%231c1416%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16.30 10.90h3.6M17.36 13.70h3.6M14.60 16.50h3.6M11.84 19.30h3.6M12.90 22.10h3.6%22 fill=%22none%22 stroke=%22%231c1416%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,7 +61,6 @@
   .specimen .row{display:flex;justify-content:space-between;color:#b9aeae}
   .specimen .row b{color:var(--paper);font-weight:500}
   .trace{width:100%;height:150px;margin:18px 0 6px;display:block}
-  .trace path.ecg{fill:none;stroke:var(--red-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .5s ease-out forwards}
   .trace path.ghost{fill:none;stroke:#3a2f31;stroke-width:1}
   @keyframes draw{to{stroke-dashoffset:0}}
   .bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:10px;border-top:1px dashed #3d3234;padding-top:10px}
@@ -175,8 +179,42 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .rise,.reveal{opacity:1;transform:none}
-    .trace path.ecg{stroke-dashoffset:0}
+    .trace path.reads{opacity:1}
     .bars i{transform:none}
+  }
+
+  /* read dashes in the hero card */
+  .trace path.reads{fill:none;stroke-width:5;stroke-linecap:round;opacity:0;animation:fadein 1.2s .5s ease-out forwards}
+  .trace path.reads.grey{stroke:#4a3d3f}
+  .trace path.reads.red{stroke:var(--red-2);animation-delay:1.1s}
+  @keyframes fadein{to{opacity:1}}
+
+  /* products */
+  .product{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--paper)}
+  .product .about{padding:40px 38px 42px}
+  .product .about .mono{color:var(--red);display:block;margin-bottom:16px}
+  .product .about h3{font-size:40px;font-weight:300;letter-spacing:-.02em;margin-bottom:14px}
+  .product .about p{color:var(--ink-2);margin-bottom:26px}
+  .product dl{background:var(--ink);color:var(--paper);padding:40px 38px 42px;display:grid;gap:18px;align-content:start}
+  .product dl div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding-bottom:16px;border-bottom:1px solid #3a2e30}
+  .product dl div:last-child{border-bottom:0;padding-bottom:0}
+  .product dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a99d9e;padding-top:4px}
+  .product dd{font-size:15.5px;color:#e9e1dc}
+  .sub-head{margin:72px 0 26px;color:var(--muted)}
+  .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pipeline div{border:1px dashed var(--line);border-radius:18px;padding:24px 26px}
+  .pipeline .mono{color:var(--muted);display:block;margin-bottom:10px}
+  .pipeline h3{font-size:21px;margin-bottom:6px}
+  .pipeline p{font-size:15px;color:var(--ink-2)}
+
+  /* publication */
+  .paper{margin-top:22px;border:1px solid var(--ink);border-radius:18px;padding:28px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+  .paper .mono{color:var(--red);display:block;margin-bottom:10px}
+  .paper h3{font-size:22px;margin-bottom:8px}
+  .paper p{font-size:14.5px;color:var(--ink-2)}
+
+  @media (max-width:960px){
+    .product,.pipeline,.paper{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -185,13 +223,14 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Guardian Genomics home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c1416"/><path d="M4 17h6l2-5 3 11 3-15 2 9h8" fill="none" stroke="#e0473c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c1416"/><path d="M16 4 26 8v8c0 6-4.5 10.5-10 12.5C10.5 26.5 6 22 6 16V8z" fill="#e0473c"/><path d="M14.60 9.50L14.98 9.79L15.35 10.08L15.71 10.38L16.05 10.67L16.37 10.96L16.65 11.25L16.90 11.54L17.11 11.83L17.28 12.12L17.40 12.42L17.48 12.71L17.50 13.00L17.48 13.29L17.40 13.58L17.28 13.88L17.11 14.17L16.90 14.46L16.65 14.75L16.37 15.04L16.05 15.33L15.71 15.62L15.35 15.92L14.98 16.21L14.60 16.50L14.22 16.79L13.85 17.08L13.49 17.38L13.15 17.67L12.83 17.96L12.55 18.25L12.30 18.54L12.09 18.83L11.92 19.12L11.80 19.42L11.72 19.71L11.70 20.00L11.72 20.29L11.80 20.58L11.92 20.88L12.09 21.17L12.30 21.46L12.55 21.75L12.83 22.04L13.15 22.33L13.49 22.62L13.85 22.92L14.22 23.21L14.60 23.50" fill="none" stroke="#1c1416" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.30 10.90h3.6M17.36 13.70h3.6M14.60 16.50h3.6M11.84 19.30h3.6M12.90 22.10h3.6" fill="none" stroke="#1c1416" stroke-width="1.5" stroke-linecap="round"/></svg>
       Guardian Genomics
     </a>
     <div class="links">
-      <a href="#science">Science</a>
+      <a href="#platform">Platform</a>
+      <a href="#products">Products</a>
       <a href="#evidence">Evidence</a>
-      <a href="#partners">For labs</a>
+      <a href="#partners">Partners</a>
       <a href="#team">Team</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
@@ -201,22 +240,22 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow mono rise">CardioGuardian · Our first product</div>
+      <div class="eyebrow mono rise">Genetics-guided cell-free RNA blood tests</div>
       <h1 class="rise d1">Your genes set the risk.<br>Your blood shows <em>which ones are active.</em></h1>
-      <p class="lede rise d2">Guardian Genomics develops genetics-guided cell-free RNA blood tests. Our first product, CardioGuardian, is a patent-pending blood test that measures cell-free RNA from genetically regulated risk genes, to detect cardiovascular disease that clinical risk scores miss.</p>
+      <p class="lede rise d2">Guardian Genomics builds blood tests that read the activity of the genes behind inherited disease risk. Our first product, CardioGuardian, is a patent-pending cell-free RNA test for cardiovascular disease.</p>
       <div class="cta rise d3">
-        <a class="btn" href="#partners">Partner with us</a>
-        <a class="btn ghost" href="#science">How it works</a>
+        <a class="btn" href="#products">See CardioGuardian</a>
+        <a class="btn ghost" href="#platform">How it works</a>
       </div>
     </div>
 
     <div class="rise d4" style="position:relative">
-      <div class="specimen" role="img" aria-label="Illustration: a heartbeat trace above bars representing cell-free RNA expression of risk genes">
+      <div class="specimen" role="img" aria-label="Illustration: sequencing reads from plasma, with one risk gene highlighted, above bars representing cell-free RNA expression of risk genes">
         <div class="row mono"><span>Specimen</span><b>Plasma · 1 draw</b></div>
         <div class="row mono" style="margin-top:6px"><span>Analyte</span><b>cfRNA</b></div>
         <svg class="trace" viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true">
-          <path class="ghost" d="M0 75H500M0 37H500M0 113H500"/>
-          <path class="ecg" d="M0 85 L60 85 L72 78 L84 85 L120 85 L130 95 L142 20 L154 132 L164 85 L200 85 L216 70 L236 85 L300 85 L310 95 L322 14 L334 138 L344 85 L380 85 L396 68 L416 85 L500 85"/>
+          <path class="reads grey" d="M9 12H58M78 12H118M135 12H185M349 12H405M437 12H480M7 26H59M72 26H113M215 26H257M397 26H446M467 26H498M28 40H66M427 40H485M95 54H131M362 54H414M69 68H108M146 68H174M392 68H408M430 68H466M373 82H396M408 82H461M472 82H498M167 96H219M231 96H287M366 96H393M408 96H427M438 96H466M121 110H147M179 110H222M260 110H291M347 110H402M15 124H34M101 124H120M146 124H177M189 124H220M242 124H283M478 124H495M21 138H39M55 138H115M143 138H168M188 138H239"/>
+          <path class="reads red" d="M291 40H345M305 54H339M296 96H345M315 110H331M291 124H322M354 124H377"/>
         </svg>
         <div class="bars" aria-hidden="true">
           <i style="height:40%;animation-delay:1.6s" class="dim"></i><i style="height:72%;animation-delay:1.66s"></i><i style="height:28%;animation-delay:1.72s" class="dim"></i><i style="height:88%;animation-delay:1.78s"></i><i style="height:52%;animation-delay:1.84s" class="dim"></i><i style="height:64%;animation-delay:1.9s"></i><i style="height:34%;animation-delay:1.96s" class="dim"></i><i style="height:95%;animation-delay:2.02s"></i><i style="height:46%;animation-delay:2.08s" class="dim"></i><i style="height:58%;animation-delay:2.14s"></i><i style="height:22%;animation-delay:2.2s" class="dim"></i><i style="height:80%;animation-delay:2.26s"></i><i style="height:38%;animation-delay:2.32s" class="dim"></i><i style="height:68%;animation-delay:2.38s"></i>
@@ -228,12 +267,63 @@
   </div>
 </header>
 
-<section id="problem">
+<section class="how" id="platform">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="mono">01 — The gap</div>
-      <h2>Cardiovascular disease is the leading cause of death, and today's risk tools still <em>miss people.</em></h2>
+      <div class="mono">01 — Platform</div>
+      <h2>Genetics chooses the genes. <em>Cell-free RNA</em> measures them.</h2>
     </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">1</div>
+        <h3>Find the genes that matter</h3>
+        <p>We link disease-risk variants from GWAS to the genes they regulate in the affected tissue, using a regulatory trait concordance method and GTEx eQTL maps. For CardioGuardian, this gave 85 risk variant–gene pairs in coronary artery.</p>
+        <span class="tag mono">GWAS × eQTL</span>
+      </div>
+      <div class="step reveal">
+        <div class="n">2</div>
+        <h3>Measure them in blood</h3>
+        <p>Tissues throughout the body shed RNA into the bloodstream. From one plasma sample, we sequence the cell-free RNA of those risk genes.</p>
+        <span class="tag mono">Plasma cfRNA</span>
+      </div>
+      <div class="step reveal">
+        <div class="n">3</div>
+        <h3>Score the risk</h3>
+        <p>Each gene's expression is weighted by its published genetic effect and summed into one score. The weights are not fitted to our own patients, so the same score can be applied to new cohorts without retraining.</p>
+        <span class="tag mono">One score</span>
+      </div>
+    </div>
+    <div class="formula reveal">
+      <div class="eq">score = Σ <b>expression</b> × <b>genetic effect</b></div>
+      <div class="mono">Genetically informed, expression-based, and measured from a routine blood draw.</div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono">02 — Products</div>
+      <h2>One platform, <em>starting with the heart.</em></h2>
+    </div>
+
+    <div class="product reveal">
+      <div class="about">
+        <span class="mono">First product · Investigational</span>
+        <h3>CardioGuardian</h3>
+        <p>A cell-free RNA blood test for cardiovascular disease. It reads the activity of the genes that carry inherited cardiovascular risk and reports one score, designed to be used alongside clinical risk equations such as PREVENT.</p>
+        <a class="btn" href="#evidence">See the evidence</a>
+      </div>
+      <dl>
+        <div><dt>Disease</dt><dd>Cardiovascular disease, starting with coronary artery disease</dd></div>
+        <div><dt>Sample</dt><dd>Plasma from one routine blood draw</dd></div>
+        <div><dt>Readout</dt><dd>A 36-gene cell-free RNA score, each gene weighted by its GWAS and eQTL effect</dd></div>
+        <div><dt>Evidence</dt><dd>Tested in two plasma cohorts and in artery tissue; paper forthcoming in <i>iScience</i></dd></div>
+        <div><dt>Status</dt><dd>Research assay, patent pending. A compact targeted panel is designed for transfer to clinical labs.</dd></div>
+      </dl>
+    </div>
+
+    <div class="mono sub-head reveal">Why cardiovascular disease first</div>
     <div class="gap-grid reveal">
       <div>
         <span class="mono">Clinical calculators</span>
@@ -255,46 +345,20 @@
       </div>
     </div>
     <div class="answer reveal">
-      <div class="mono" style="color:var(--muted);padding-top:10px">Our approach</div>
-      <p>CardioGuardian, our first test, reads the <strong>activity</strong> of the genes that drive inherited cardiovascular risk, from a single routine blood draw.</p>
+      <div class="mono" style="color:var(--muted);padding-top:10px">Our answer</div>
+      <p>Cardiovascular disease is the leading cause of death. CardioGuardian reads the <strong>activity</strong> of the genes that drive inherited risk, from a single routine blood draw.</p>
+    </div>
+
+    <div class="mono sub-head reveal">Planned on the same platform</div>
+    <div class="pipeline reveal">
+      <div><span class="mono">Planned</span><h3>Stroke</h3><p>The same genetic mapping already links stroke risk variants to genes regulated in artery tissue.</p></div>
+      <div><span class="mono">Planned</span><h3>Heart failure</h3><p>A second cardiac indication with large GWAS and heart-tissue expression maps.</p></div>
+      <div><span class="mono">Planned</span><h3>Cardiotoxicity of cancer therapy</h3><p>For cancer survivors at raised cardiovascular risk, where this work began.</p></div>
     </div>
   </div>
 </section>
 
-<section class="how" id="science">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="mono">02 — The science</div>
-      <h2>Genetics chooses the genes. <em>Cell-free RNA</em> measures them.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="n">1</div>
-        <h3>Find the genes that matter</h3>
-        <p>We link cardiovascular GWAS risk variants to the genes they regulate in artery tissue, using a regulatory trait concordance method applied to GTEx eQTL maps of coronary artery and aorta. In coronary artery alone, this gives 85 risk variant–gene pairs.</p>
-        <span class="tag mono">GWAS × eQTL</span>
-      </div>
-      <div class="step reveal">
-        <div class="n">2</div>
-        <h3>Measure them in blood</h3>
-        <p>Cells in the artery wall and immune system shed RNA into the bloodstream. From one plasma sample, we sequence the cell-free RNA of those risk genes.</p>
-        <span class="tag mono">Plasma cfRNA</span>
-      </div>
-      <div class="step reveal">
-        <div class="n">3</div>
-        <h3>Score the risk</h3>
-        <p>Each gene's expression is weighted by its genetic effect, producing a single CardioGuardian score designed to complement clinical risk equations.</p>
-        <span class="tag mono">One score</span>
-      </div>
-    </div>
-    <div class="formula reveal">
-      <div class="eq">score = Σ <b>expression</b> × <b>genetic effect</b></div>
-      <div class="mono">Genetically informed, expression-based, and measured from a routine blood draw.</div>
-    </div>
-  </div>
-</section>
-
-<section id="evidence">
+<section id="evidence" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="mono">03 — Evidence</div>
@@ -311,15 +375,23 @@
       <div class="finding reveal"><span class="mono">Finding 02</span><p>With the same genes and weights, it separated patients with and without coronary artery disease in an independent blood cohort (AUC 0.75) and was higher in atherosclerotic arteries (AUC 0.88).</p></div>
       <div class="finding reveal"><span class="mono">Finding 03</span><p>Added to the PREVENT clinical risk score, it improved model fit, and it was higher in patients with disease whose PREVENT risk was low or borderline (AUC 0.75).</p></div>
     </div>
-    <div class="findings" style="margin-top:22px"><div class="finding reveal" style="grid-column:1/-1;background:var(--ink);color:var(--paper)"><span class="mono" style="color:var(--red-2)">What's next</span><p style="color:#d9cfcf">We are expanding independent validation in additional patient cohorts, toward 500 samples, and moving from exome-wide sequencing to a compact targeted panel already designed for lab transfer.</p></div></div>
-    <p class="note reveal">Results from cross-sectional cohorts; manuscript forthcoming in <i>iScience</i>. Code: <a href="https://github.com/msbinkley/CardioGuardian">github.com/msbinkley/CardioGuardian</a>. CardioGuardian is an investigational research assay. It has not been cleared or approved by the U.S. FDA and is not available for clinical use.</p>
+    <div class="paper reveal">
+      <div>
+        <span class="mono">Publication · forthcoming in iScience</span>
+        <h3>Cell-free gene expression profiling to estimate genetically-informed risk of cardiovascular disease</h3>
+        <p>Su S*, Subramanian A*, Kita R, Park NJ, Clark DE, Moding EJ, Binkley MS. *Equal contribution.</p>
+      </div>
+      <a class="btn ghost" href="https://github.com/msbinkley/CardioGuardian">Analysis code</a>
+    </div>
+    <div class="findings" style="margin-top:22px"><div class="finding reveal" style="grid-column:1/-1;background:var(--ink);color:var(--paper)"><span class="mono" style="color:var(--red-2)">What's next</span><p style="color:#d9cfcf">These cohorts show that the score detects existing disease. Next, we are expanding independent validation toward 500 samples, testing whether the score predicts future events, and moving from exome-wide sequencing to the compact targeted panel.</p></div></div>
+    <p class="note reveal">Results are from cross-sectional, proof-of-concept cohorts. CardioGuardian is an investigational research assay. It has not been cleared or approved by the U.S. FDA and is not available for clinical use.</p>
   </div>
 </section>
 
 <section id="partners" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="mono">04 — For clinical labs</div>
+      <div class="mono">04 — Partners</div>
       <h2>A differentiated cardiology test that runs on <em>the sequencers you already own.</em></h2>
     </div>
     <div class="partner-grid">
@@ -391,7 +463,7 @@
 <section style="padding-top:20px">
   <div class="wrap">
     <div class="contact reveal" id="contact">
-      <svg viewBox="0 0 500 150" aria-hidden="true"><path d="M0 85 L60 85 L72 78 L84 85 L120 85 L130 95 L142 20 L154 132 L164 85 L200 85 L216 70 L236 85 L300 85 L310 95 L322 14 L334 138 L344 85 L500 85" fill="none" stroke="#fff" stroke-width="3"/></svg>
+      <svg viewBox="0 0 500 150" aria-hidden="true"><path d="M9 12H58M78 12H118M135 12H185M349 12H405M437 12H480M7 26H59M72 26H113M215 26H257M397 26H446M467 26H498M28 40H66M427 40H485M95 54H131M362 54H414M69 68H108M146 68H174M392 68H408M430 68H466M373 82H396M408 82H461M472 82H498M167 96H219M231 96H287M366 96H393M408 96H427M438 96H466M121 110H147M179 110H222M260 110H291M347 110H402M15 124H34M101 124H120M146 124H177M189 124H220M242 124H283M478 124H495M21 138H39M55 138H115M143 138H168M188 138H239M291 40H345M305 54H339M296 96H345M315 110H331M291 124H322M354 124H377" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
       <h2>Let's find the people <em>clinical risk scores miss.</em></h2>
       <div>
         <p>Guardian Genomics is speaking with clinical labs, cardiologists, research collaborators, and investors. We'd love to hear from you.</p>
