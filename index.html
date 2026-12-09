@@ -271,7 +271,7 @@
       <div class="step reveal">
         <div class="n">1</div>
         <h3>Find the genes that matter</h3>
-        <p>We link cardiovascular GWAS risk variants to the genes they regulate in artery tissue, using a regulatory trait concordance method applied to GTEx eQTL maps of coronary artery and aorta.</p>
+        <p>We link cardiovascular GWAS risk variants to the genes they regulate in artery tissue, using a regulatory trait concordance method applied to GTEx eQTL maps of coronary artery and aorta. In coronary artery alone, this gives 85 risk variant–gene pairs.</p>
         <span class="tag mono">GWAS × eQTL</span>
       </div>
       <div class="step reveal">
@@ -298,21 +298,21 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="mono">03 — Evidence</div>
-      <h2>Tested in a diverse clinical cohort, <em>confirmed in artery tissue.</em></h2>
+      <h2>Tested in a diverse clinical cohort, <em>confirmed in artery tissue and a second blood cohort.</em></h2>
     </div>
     <div class="stats reveal">
       <div class="stat"><div class="num">125</div><p>Patients profiled by plasma cell-free RNA in our training cohort</p></div>
-      <div class="stat"><div class="num">39<small>%</small></div><p>Of the cohort from non-European ancestry</p></div>
+      <div class="stat"><div class="num">41<small>%</small></div><p>Of the training cohort did not self-report White race (20% Asian, 5% Black)</p></div>
+      <div class="stat"><div class="num">29</div><p>Patients in an independent plasma cfRNA cohort, scored without refitting the model</p></div>
       <div class="stat"><div class="num">41</div><p>Carotid artery tissue samples in an independent public dataset used for validation</p></div>
-      <div class="stat"><div class="num">85</div><p>Risk variant–gene pairs active in coronary artery, used to select our genes</p></div>
     </div>
     <div class="findings">
-      <div class="finding reveal"><span class="mono">Finding 01</span><p>The CardioGuardian score was significantly higher in patients with cardiovascular disease than in those without.</p></div>
-      <div class="finding reveal"><span class="mono">Finding 02</span><p>It outperformed a polygenic risk score in the same cohort and added information beyond the PREVENT clinical risk score.</p></div>
-      <div class="finding reveal"><span class="mono">Finding 03</span><p>It flagged patients with disease even when their clinical risk was rated low or borderline.</p></div>
+      <div class="finding reveal"><span class="mono">Finding 01</span><p>In the training cohort, the CardioGuardian score was higher in patients with cardiovascular disease (AUC 0.61–0.64), independent of age, sex, race and statin use.</p></div>
+      <div class="finding reveal"><span class="mono">Finding 02</span><p>With the same genes and weights, it separated patients with and without coronary artery disease in an independent blood cohort (AUC 0.75) and was higher in atherosclerotic arteries (AUC 0.88).</p></div>
+      <div class="finding reveal"><span class="mono">Finding 03</span><p>Added to the PREVENT clinical risk score, it improved model fit, and it was higher in patients with disease whose PREVENT risk was low or borderline (AUC 0.75).</p></div>
     </div>
     <div class="findings" style="margin-top:22px"><div class="finding reveal" style="grid-column:1/-1;background:var(--ink);color:var(--paper)"><span class="mono" style="color:var(--red-2)">What's next</span><p style="color:#d9cfcf">We are expanding independent validation in additional patient cohorts, toward 500 samples, and moving from exome-wide sequencing to a compact targeted panel already designed for lab transfer.</p></div></div>
-    <p class="note reveal">Results from a cross-sectional cohort; manuscript currently in peer review. CardioGuardian is an investigational research assay. It has not been cleared or approved by the U.S. FDA and is not available for clinical use.</p>
+    <p class="note reveal">Results from cross-sectional cohorts; manuscript forthcoming in <i>iScience</i>. Code: <a href="https://github.com/msbinkley/CardioGuardian">github.com/msbinkley/CardioGuardian</a>. CardioGuardian is an investigational research assay. It has not been cleared or approved by the U.S. FDA and is not available for clinical use.</p>
   </div>
 </section>
 
