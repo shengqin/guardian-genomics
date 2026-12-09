@@ -200,6 +200,10 @@
     .product,.pipeline,.paper{grid-template-columns:1fr}
   }
 
+  /* drawings at the top of the platform step cards */
+  .step-art{display:block;width:100%;height:auto;margin-bottom:22px}
+  .step .n{font-size:44px}
+
   /* current page in the menu */
   .links a.current{color:var(--red);font-weight:600}
 
