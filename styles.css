@@ -207,6 +207,18 @@
   /* current page in the menu */
   .links a.current{color:var(--red);font-weight:600}
 
+  /* three-step picture on the home page (the idea of the company, as in LinkedIn banner v4) */
+  .idea{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:18px;align-items:start}
+  .idea svg.art{display:block;width:100%;height:auto;margin-bottom:16px}
+  .idea .mono{color:var(--red);display:block;margin-bottom:6px}
+  .idea p{font-size:17px;color:var(--ink)}
+  .idea .arrow{width:28px;height:auto;margin-top:52px}
+  .idea-link{display:inline-block;margin-top:30px;font-size:14px;font-weight:500;color:var(--ink)}
+  @media (max-width:960px){
+    .idea{grid-template-columns:1fr;gap:34px}
+    .idea .arrow{display:none}
+  }
+
   /* overview cards on the home page */
   .overview{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .overview a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:28px 28px 30px;background:var(--paper);transition:border-color .2s, transform .2s}
